@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayoyin Qur'ani — Kimiyya da Injiniya</title>
+<style>
+:root{--gd:#0f5132;--gm:#198754;--gl:#d1e7dd;--gold:#b8860b;--goldc:#fff8e1;--bd:#084298;--bl:#cfe2ff;--bg:#f9f6f0;--bdr:#dee2e6;--txt:#212529;--muted:#6c757d}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--txt);font-size:15px}
+.bismillah{background:#072b1c;text-align:center;padding:.8rem;font-size:1.9rem;font-family:'Traditional Arabic','Amiri',serif;color:#d4a843;direction:rtl;letter-spacing:2px}
+.hdr{background:var(--gd);color:#fff;padding:1.2rem 1rem;text-align:center;border-bottom:3px solid #d4a843}
+.hdr h1{font-size:1.45rem;font-weight:500;color:#f0d070;margin-bottom:.3rem}
+.hdr p{font-size:.84rem;color:#aad4bb}
+.stats{display:flex;justify-content:center;gap:2rem;padding:.7rem 1rem;background:#fff;border-bottom:1px solid var(--bdr);flex-wrap:wrap}
+.stat{text-align:center}.stat-n{font-size:1.5rem;font-weight:500;color:var(--gm)}.stat-l{font-size:.72rem;color:var(--muted)}
+.ctrl{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--bdr);padding:.5rem .8rem;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.sw{max-width:480px;margin:0 auto .5rem;position:relative}
+.sw input{width:100%;padding:.45rem .9rem .45rem 2rem;border:1.5px solid var(--gm);border-radius:20px;font-size:.88rem;outline:none;color:var(--txt)}
+.si{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);color:var(--gm);font-size:.85rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center}
+.tabs button{padding:.28rem .7rem;border:1.5px solid var(--gm);border-radius:14px;background:#fff;color:var(--gm);cursor:pointer;font-size:.76rem;font-weight:500;transition:all .15s}
+.tabs button:hover,.tabs button.act{background:var(--gm);color:#fff}
+.tabs button.eb{border-color:var(--bd);color:var(--bd)}
+.tabs button.eb:hover,.tabs button.eb.act{background:var(--bd);color:#fff}
+.fbar{text-align:center;padding:.35rem;font-size:.78rem;color:var(--muted);background:#f8f9fa;border-bottom:1px solid var(--bdr)}
+.cont{max-width:840px;margin:0 auto;padding:.8rem}
+.sec-hdr{background:var(--gd);color:#fff;padding:.6rem 1rem;border-radius:8px;margin:1rem 0 .4rem;font-size:.95rem;font-weight:500;border-left:5px solid #d4a843}
+.sec-hdr.eng{background:var(--bd);border-left-color:#90caf9}
+.sub-hdr{background:var(--gl);color:var(--gd);padding:.4rem .9rem;border-radius:6px;margin:.7rem 0 .3rem;font-size:.88rem;font-weight:500;border-left:4px solid var(--gm)}
+.sub-hdr.eng{background:var(--bl);color:var(--bd);border-left-color:var(--bd)}
+.vc{background:#fff;border:1px solid var(--bdr);border-radius:10px;margin-bottom:.65rem;overflow:hidden}
+.ct{display:flex;align-items:center;gap:.6rem;padding:.55rem .9rem;background:#f8f6f0;border-bottom:1px solid #ede8de;cursor:pointer;user-select:none}
+.vn{width:30px;height:30px;border-radius:50%;background:var(--gm);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:.76rem;flex-shrink:0}
+.vn.e{background:var(--bd)}
+.cm{flex:1;min-width:0}
+.sr{font-weight:500;font-size:.88rem;color:var(--gd)}.sr.e{color:var(--bd)}
+.tl{font-size:.73rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bdg{font-size:.68rem;font-weight:500;padding:.12rem .45rem;border-radius:10px;flex-shrink:0}
+.bs{background:var(--gl);color:var(--gd)}.be{background:var(--bl);color:var(--bd)}
+.ei{color:var(--muted);font-size:.78rem;flex-shrink:0;transition:transform .2s}
+.ct.open .ei{transform:rotate(180deg)}
+.cb{display:none}.cb.open{display:block}
+.arab{padding:.9rem 1.1rem;background:#fafaf5;border-bottom:1px solid #eee;text-align:right;direction:rtl;font-family:'Traditional Arabic','Amiri','Arabic Typesetting',serif;font-size:1.55rem;line-height:2.2;color:#1a1a1a}
+.blk{padding:.6rem 1.1rem;border-bottom:1px solid #f4f0e8}
+.blbl{font-size:.66rem;font-weight:500;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.25rem}
+.lt{color:var(--gd)}.lf{color:var(--gold)}
+.blt{font-size:.86rem;line-height:1.75;color:#333}.it{font-style:italic}
+.sp{display:inline-block;background:var(--goldc);color:#7d5a00;font-size:.7rem;padding:.12rem .45rem;border-radius:10px;margin-top:.3rem}
+.nr{text-align:center;padding:2rem;color:var(--muted);display:none}
+footer{background:#072b1c;color:#7aaa8a;text-align:center;padding:1.3rem;font-size:.8rem;margin-top:1.5rem}
+footer span{color:#d4a843}
+@media(max-width:600px){.arab{font-size:1.2rem}.hdr h1{font-size:1.2rem}.bismillah{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<div class="hdr">
+  <h1>Ayoyin Qur'ani na Kimiyya da Injiniya</h1>
+  <p>Top 52 Ayoyi &middot; Tafsiri daga Ibn Kathir, al-Tabari, al-Qurtubi da Sheikh Gumi</p>
+</div>
+<div class="stats">
+  <div class="stat"><div class="stat-n">52</div><div class="stat-l">Jimillar Ayoyi</div></div>
+  <div class="stat"><div class="stat-n">30</div><div class="stat-l">Kimiyya</div></div>
+  <div class="stat"><div class="stat-n">22</div><div class="stat-l">Injiniya</div></div>
+  <div class="stat"><div class="stat-n">11</div><div class="stat-l">Kashi</div></div>
+</div>
+<div class="ctrl">
+  <div class="sw"><span class="si">&#128269;</span><input id="srch" placeholder="Bincika aya, surah, ko taken..." oninput="fil()"></div>
+  <div class="tabs">
+    <button class="act" onclick="sf('all',this)">Duka (52)</button>
+    <button onclick="sf('sci',this)">Kimiyya (30)</button>
+    <button class="eb" onclick="sf('eng',this)">Injiniya (22)</button>
+    <button onclick="sf('cosmo',this)">Halittar Duniya</button>
+    <button onclick="sf('hydro',this)">Ilimin Ruwa</button>
+    <button onclick="sf('geo',this)">Ilimin Kasa</button>
+    <button onclick="sf('bio',this)">Ilimin Rayuwa</button>
+    <button onclick="sf('astro',this)">Ilimin Sama</button>
+    <button onclick="sf('phys',this)">Yanayi/Physics</button>
+    <button class="eb" onclick="sf('mat',this)">Kayan Aiki</button>
+    <button class="eb" onclick="sf('civ',this)">Gine-gine</button>
+    <button class="eb" onclick="sf('mec',this)">Inji</button>
+    <button class="eb" onclick="sf('elc',this)">Lantarki</button>
+    <button class="eb" onclick="sf('mcha',this)">Mechatronics</button>
+  </div>
+</div>
+<div class="fbar" id="fbar">Ana nuna ayoyi 52 duka</div>
+<div class="cont" id="cont"></div>
+<div class="nr" id="nr">Ba a sami aya mai dacewa ba. Gwada bincike daban.</div>
+<footer>Tattali daga <span>Ibn Kathir &middot; Al-Tabari &middot; Al-Qurtubi &middot; Al-Fakhr Al-Razi &middot; Sheikh Abubakar Gumi</span><br>Shirwa don dalibai na Kimiyya da Injiniya &mdash; Hausa</footer>
+<script>
+const D=[
+{id:1,s:"sci cosmo",t:"sci",ref:"Al-Anbiya 21:30",top:"Big Bang — Ruwa Asalin Rayuwa",
+ar:"أَوَلَمْ يَرَ ٱلَّذِينَ كَفَرُوٓا۟ أَنَّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ كَانَتَا رَتْقًا فَفَتَقْنَـٰهُمَا وَجَعَلْنَا مِنَ ٱلْمَآءِ كُلَّ شَىْءٍ حَىٍّ أَفَلَا يُؤْمِنُونَ",
+tr:"\"Shin waɗanda suka kafirce ba su gani ba cewa sammai da ƙasa sun kasance a haɗe, sai Muka raba su? Kuma Muka sanya daga ruwa kowane abu mai rai. Shin ba za su yi imani ba?\"",
+tf:"Ibn Kathir ya bayyana cewa 'ratqan' (haɗe) yana nufin sammai da ƙasa sun kasance abu ɗaya, sai Allah Ya rabasu — wannan ya yi daidai da ka'idar Big Bang wanda kimiyya ta gano a karni na 20. Dangane da ruwa, Ibn Kathir ya nakalto daga Ibn Abbas cewa kowane halittu yana buƙatar ruwa. Kimiyya ta tabbatar: sel ɗin halittun jiki sun ƙunshi ruwa 70–90%.",
+sc:"Ibn Kathir · Ibn Abbas · Al-Tabari"},
+{id:2,s:"sci cosmo",t:"sci",ref:"Az-Zariyat 51:47",top:"Sararin Samaniya yana Fadada",
+ar:"وَٱلسَّمَآءَ بَنَيْنَـٰهَا بِأَيْدٍ وَإِنَّا لَمُوسِعُونَ",
+tr:"\"Kuma sama Muka gina ta da ƙarfi, kuma lalle Mu ne masu faɗaɗawa.\"",
+tf:"Kalmar 'musi'un' tana nufin 'masu faɗaɗawa.' Al-Tabari ya tafsirta da arziki — amma Edwin Hubble ya tabbatar a 1929 cewa sararin samaniya yana faɗaɗawa kowace rana. Aya ta yi tsokaci kan wannan gaskiya sama da shekaru 1,400 kafin a gano ta. Al-Qurtubi ya ce wannan ɗaya daga mu'ujizozin Qur'ani na ilimi.",
+sc:"Al-Tabari · Al-Qurtubi · Ibn Kathir"},
+{id:3,s:"sci cosmo",t:"sci",ref:"Fussilat 41:11",top:"Sararin Samaniya ya Fara a Matsayin Gas",
+ar:"ثُمَّ ٱسْتَوَىٰٓ إِلَى ٱلسَّمَآءِ وَهِىَ دُخَانٌ",
+tr:"\"Sai Ya daidaita zuwa sama, alhali ita tana hayaki ne.\"",
+tf:"Ibn Kathir ya bayyana 'dukhan' (hayaki/gas) yana nufin abu mai sassauƙa wanda ba tsayayye ba. Bayan Big Bang, duk sararin samaniya ya kasance gas na hydrogen da helium waɗanda daga baya suka zama taurari. Masana kimiyya suna kiran wannan 'cosmic nebula.' Qur'ani ya bayyana wannan gaskiyar sama da shekaru dubu kafin telescopes.",
+sc:"Ibn Kathir · Al-Tabari"},
+{id:4,s:"sci cosmo",t:"sci",ref:"Al-Anbiya 21:32",top:"Sama Rufi Mai Tsaro — Atmosphere",
+ar:"وَجَعَلْنَا ٱلسَّمَآءَ سَقْفًا مَّحْفُوظًا وَهُمْ عَنْ ءَايَـٰتِهَا مُعْرِضُونَ",
+tr:"\"Kuma Muka sanya sama ta zama rufi mai tsaro, alhali su daga ayoyinta suna barna.\"",
+tf:"Al-Qurtubi ya bayyana 'saqfan mahfuzan' (rufi mai tsaro) yana nufin sama tana kare ƙasa. Kimiyya ta tabbatar: sararin iska (atmosphere) yana aiki kamar garkuwa — yana hana ultra-violet, yana ƙone meteors, yana riƙe zafi. Ba tare da atmosphere ba, rayuwa ba zai yiwu ba — daidai kamar yadda aya ta bayyana.",
+sc:"Al-Qurtubi · Ibn Kathir"},
+{id:5,s:"sci cosmo",t:"sci",ref:"Al-Mulk 67:3",top:"Sammai Bakwai — Layers na Sarari",
+ar:"ٱلَّذِى خَلَقَ سَبْعَ سَمَـٰوَٰتٍ طِبَاقًا مَّا تَرَىٰ فِى خَلْقِ ٱلرَّحْمَـٰنِ مِن تَفَـٰوُتٍ",
+tr:"\"Wanda Ya halicci sammai bakwai a cikin mataki-mataki. Ba za ka ga a cikin halittar Mai rahama wani giɓi ba.\"",
+tf:"Ibn Kathir ya ce 'tibaqan' yana nufin layer by layer. Kimiyya ta gano layers na sararin iska: troposphere, stratosphere, mesosphere, thermosphere, exosphere — kowanensu yana yin nasa aikin na musamman. Al-Razi ya ce daidaiton halittu yana nuna wanzuwar Allah Maɗaukaki kuma ya rura bincike na masana.",
+sc:"Ibn Kathir · Al-Fakhr Al-Razi"},
+{id:6,s:"sci hydro",t:"sci",ref:"An-Nur 24:43",top:"Tsarin Giragizai da Ruwan Sama",
+ar:"أَلَمْ تَرَ أَنَّ ٱللَّهَ يُزْجِى سَحَابًا ثُمَّ يُؤَلِّفُ بَيْنَهُۥ ثُمَّ يَجْعَلُهُۥ رُكَامًا فَتَرَى ٱلْوَدْقَ يَخْرُجُ مِنْ خِلَـٰلِهِ",
+tr:"\"Shin ba ka gani ba cewa Allah yana tunkuda giragizai, sai Ya haɗa su, sai Ya sanya su a tarayya, sai ka ga ruwa yana fita daga cikinsu?\"",
+tf:"Al-Qurtubi ya bayyana mataki uku: (1) tunkuda giragizai ta iska, (2) haɗa ƙananan giragizai su zama manyan cumulus clouds, (3) su kara girma har ruwan sama ya sauko. Masana meteorology sun tabbatar da daidai wannan tsarin wanda aya ta bayyana sama da shekaru 1,400 da suka wuce.",
+sc:"Al-Qurtubi · Al-Tabari"},
+{id:7,s:"sci hydro",t:"sci",ref:"Ar-Rum 30:48",top:"Juyawar Ruwa — Water Cycle",
+ar:"ٱللَّهُ ٱلَّذِى يُرْسِلُ ٱلرِّيَـٰحَ فَتُثِيرُ سَحَابًا فَيَبْسُطُهُۥ فِى ٱلسَّمَآءِ كَيْفَ يَشَآءُ وَيَجْعَلُهُۥ كِسَفًا فَتَرَى ٱلْوَدْقَ يَخْرُجُ مِنْ خِلَـٰلِهِ",
+tr:"\"Allah shi ne wanda yake aika iskoki sai su ɗaga giragizai, sai Ya baza su a sama, sai Ya sanya su a warwatse, sai ka ga ruwa yana fita daga cikinsu.\"",
+tf:"Ibn Kathir ya bayyana cikakken tsarin juyawar ruwa (water cycle): iska tana ɗaukar tururin ruwa daga teku, giragizai sun haɗu, ruwan sama ya koma ƙasa. Masana ba su tabbatar da water cycle sai karni na 17–18. Qur'ani ya bayyana tsarin tun karni na 7. Sheikh Gumi ya ce wannan daga bayyanannun mu'ujizozin Qur'ani.",
+sc:"Ibn Kathir · Sheikh Gumi"},
+{id:8,s:"sci hydro",t:"sci",ref:"Al-Furqan 25:53",top:"Iyaka Tsakanin Ruwan Zaki da Ruwan Gishiri",
+ar:"وَهُوَ ٱلَّذِى مَرَجَ ٱلْبَحْرَيْنِ هَـٰذَا عَذْبٌ فُرَاتٌ وَهَـٰذَا مِلْحٌ أُجَاجٌ وَجَعَلَ بَيْنَهُمَا بَرْزَخًا وَحِجْرًا مَّحْجُورًا",
+tr:"\"Shi ne wanda Ya cakuɗa teku biyu — wannan mai zaƙi ƙwaƙwaf, wannan kuma mai gishiri mai ɗaci — kuma Ya sanya tsakaninsu barzahu (iyaka) da haramun mai hana.\"",
+tf:"Al-Qurtubi ya bayyana 'barzakh' da iyaka ta halitta. Masana oceanography sun gano 'halocline' — iyaka ta halitta tsakanin ruwa mai gishiri da ruwan zaki. A mashigin Gibraltar, ruwan Atlantic da Bahar Rum suna saduwa amma suna da salinity gradient wanda ke hana cikakkiyar cakuɗuwa — daidai kamar aya ta bayyana.",
+sc:"Al-Qurtubi · Ibn Kathir"},
+{id:9,s:"sci hydro",t:"sci",ref:"An-Nur 24:40",top:"Duhu a Zurfin Teku — Internal Waves",
+ar:"أَوْ كَظُلُمَـٰتٍ فِى بَحْرٍ لُّجِّىٍّ يَغْشَىٰهُ مَوْجٌ مِّن فَوْقِهِۦ مَوْجٌ مِّن فَوْقِهِۦ سَحَابٌ ظُلُمَـٰتٌ بَعْضُهَا فَوْقَ بَعْضٍ",
+tr:"\"Ko kamar duhuna a cikin teku mai zurfi, yana rufe shi igiyar ruwa, a kan igiyar ruwa igiyar ruwa, a kanta giragizai — duhuna, wasu sama da wasu.\"",
+tf:"Aya ta bayyana igiyoyin ruwa biyu: na saman teku (surface waves) da na cikin teku (internal waves). Masana kimiyya ba su gano internal waves sai karni na 20 ta hanyar sonar. Aya ta kuma nuna duhu a zurfin teku — a ƙasa da mita 200, babu hasken rana. Babu mutum a zamanin Annabi wanda zai iya sauka ya tabbatar da hakan.",
+sc:"Ibn Kathir · Al-Fakhr Al-Razi"},
+{id:10,s:"sci hydro",t:"sci",ref:"Ar-Rahman 55:19-20",top:"Teku Biyu da ke Saduwa ba Cakuduwa",
+ar:"مَرَجَ ٱلْبَحْرَيْنِ يَلْتَقِيَانِ بَيْنَهُمَا بَرْزَخٌ لَّا يَبْغِيَانِ",
+tr:"\"Ya cakuɗa teku biyu, suna saduwa. Tsakaninsu akwai barzahu, ba su wuce iyaka.\"",
+tf:"Al-Tabari ya bayyana 'la yabghiyan' yana nufin kowanensu ba ya mamaye ɗayan. Masana sonar sun ga hoto na iyakar halitta (density boundary) a ƙarƙashin teku inda ruwan Atlantic da Bahar Rum suke saduwa. Ruwan gishiri ya fi nauyi, don haka yana zama ƙasa amma ba ya cakuɗuwa gaba ɗaya da ruwan ɗaya.",
+sc:"Al-Tabari · Al-Qurtubi"},
+{id:11,s:"sci geo",t:"sci",ref:"An-Naba 78:6-7",top:"Duwatsu a Matsayin Gungume — Mountain Roots",
+ar:"أَلَمْ نَجْعَلِ ٱلْأَرْضَ مِهَـٰدًا وَٱلْجِبَالَ أَوْتَادًا",
+tr:"\"Shin ba Mu sanya ƙasa a matsayin shimfiɗa ba? Da duwatsu a matsayin gungume (pegs)?\"",
+tf:"Ibn Kathir ya bayyana 'awtad' (gungume) yana nufin duwatsu suna riƙe ƙasa kamar gungume ke riƙe alfarwa. Masana geology (isostasy theory) sun tabbatar: dutse mai tsayin kilomita 8 yana da 'root' mai zurfi kilomita 32 a ƙarƙashin ƙasa — kamar gungume. Wannan root yana daidaita farfajiyar ƙasa da hana motsin ƙasa da yawa.",
+sc:"Ibn Kathir · Sheikh Gumi"},
+{id:12,s:"sci geo",t:"sci",ref:"Al-Anbiya 21:31",top:"Duwatsu na Hana Rawar Kasa — Stabilization",
+ar:"وَجَعَلْنَا فِى ٱلْأَرْضِ رَوَٰسِىَ أَن تَمِيدَ بِهِمْ",
+tr:"\"Kuma Muka sanya a cikin ƙasa duwatsu masu tsaye domin ta hana ta rawar yi tare da su.\"",
+tf:"Al-Qurtubi ya tafsirta cewa duwatsu suna aiki kamar gungume riƙe ƙasa ta hana ta girgiza. Masana geology sun bayyana cewa mountain chains suna taimaka wajen daidaita crustal plates (isostasy). Inda akwai manyan duwatsu, motsin tectonic plates yana da iyaka, wanda ke hana yawancin girgizar ƙasa.",
+sc:"Al-Qurtubi · Al-Tabari"},
+{id:13,s:"sci geo",t:"sci",ref:"An-Naziat 79:30",top:"Kasa Zagaye — Oblate Spheroid (Dahaha)",
+ar:"وَٱلْأَرْضَ بَعْدَ ذَٰلِكَ دَحَـٰهَا",
+tr:"\"Kuma ƙasa bayan haka Ya baza ta.\"",
+tf:"Kalmar 'dahaha' ta fito daga 'duhyah' wanda ke nufin kwan jimina a Larabci — al-Raghib al-Asfahani ya tabbatar da hakan. Jimina ta fi daidaitaccen zagaye ba (oblate spheroid). Kimiyya ta tabbatar: ƙasa tana da sifar oblate spheroid — mai faɗi a equator kuma ɗan ƙasaitawa a tubalan. Qur'ani ya nuna wannan kafin Columbus.",
+sc:"Al-Raghib Al-Asfahani · Ibn Kathir"},
+{id:14,s:"sci geo",t:"sci",ref:"Al-Hadid 57:25",top:"An Saukar da Karfe daga Sama — Meteorite",
+ar:"وَأَنزَلْنَا ٱلْحَدِيدَ فِيهِ بَأْسٌ شَدِيدٌ وَمَنَـٰفِعُ لِلنَّاسِ",
+tr:"\"Kuma Muka saukar da ƙarfe, a ciki akwai ƙarfi mai ƙarfi da amfanin da yawa ga mutane.\"",
+tf:"Ibn Kathir ya bayyana 'anzalna' (muka saukar) yana nufin Allah Ya sanya ƙarfe a duniya. Masana kimiyya sun tabbatar: ƙarfe na iya samuwa kawai a cikin manyan taurari lokacin da suke fashe (supernova). Duniya ba ta da isashen matsi don samar da ƙarfe a cikin ta — ya zo ta meteorites da debris na supernova. Kalmar 'saukar' ta dace gaba ɗaya.",
+sc:"Ibn Kathir · Al-Fakhr Al-Razi"},
+{id:15,s:"sci bio",t:"sci",ref:"Al-Mu'minun 23:12-14",top:"Matakai na Habaka Dan Adam — Embryology",
+ar:"ثُمَّ جَعَلْنَـٰهُ نُطْفَةً فِى قَرَارٍ مَّكِينٍ ثُمَّ خَلَقْنَا ٱلنُّطْفَةَ عَلَقَةً فَخَلَقْنَا ٱلْعَلَقَةَ مُضْغَةً فَخَلَقْنَا ٱلْمُضْغَةَ عِظَـٰمًا فَكَسَوْنَا ٱلْعِظَـٰمَ لَحْمًا",
+tr:"\"Sai Muka sanya shi a matsayin maniyyi a wuri mai tsaro. Sai Muka halicci maniyyin a zama guda jini (alaqah), sai guda jinin a zama nama mai tauna-tauna (mudghah), sai namar a zama ƙasusuwa, sai Muka lulluɓe ƙasusuwan da nama.\"",
+tf:"Ibn Kathir ya bayyana matakai biyar: nutfah (maniyyi/zygote), alaqah (embryo da ke manne kamar leech), mudghah (nama mai sifar chewed gum — resembles somites), izam (ƙasusuwa), lahm (nama mai rufe ƙasusuwa). Dr. Keith Moore, masanin embryology (ba Musulmi ba), ya ce bayanan Qur'ani sun yi daidai da binciken zamani kuma ya keɓance babi a littafinsa 'The Developing Human.'",
+sc:"Ibn Kathir · Dr. Keith Moore (embryologist)"},
+{id:16,s:"sci bio",t:"sci",ref:"Al-Qiyamah 75:3-4",top:"Musamman Sawun Yatsu — Fingerprints",
+ar:"أَيَحْسَبُ ٱلْإِنسَـٰنُ أَلَّن نَّجْمَعَ عِظَامَهُۥ بَلَىٰ قَـٰدِرِينَ عَلَىٰٓ أَن نُّسَوِّىَ بَنَانَهُۥ",
+tr:"\"Shin ɗan adam yana tsammanin ba za Mu tara ƙasusuwarsa ba? Akasin haka! Mu ne masu ikon mu daidaita yatsunsa.\"",
+tf:"Al-Qurtubi ya bayyana Allah yana nuna ikon dawo da yatsu a cikin musammantuwarsu. Francis Galton (1892) ne ya tabbatar da cewa kowane mutum yana da sawun yatsu na musamman wanda babu ɗayan mutum ya yi daidai da shi. Yau fingerprints sune mafi ingancin hanyar ganowa a sashen bincike. Qur'ani ya nuna wannan musammantuwa shekaru dubu kafin kimiyya.",
+sc:"Al-Qurtubi · Ibn Kathir"},
+{id:17,s:"sci bio",t:"sci",ref:"An-Nisa 4:56",top:"Jijiyoyin Fata na Ji Zafi — Pain Receptors",
+ar:"كُلَّمَا نَضِجَتْ جُلُودُهُم بَدَّلْنَـٰهُمْ جُلُودًا غَيْرَهَا لِيَذُوقُوا۟ ٱلْعَذَابَ",
+tr:"\"Duk yadda fatarsu ta gasa, Muka maye gurbin su da fata daban domin su ɗanɗani azaba.\"",
+tf:"Ibn Kathir ya bayyana azaba na ci gaba ta hanyar maye fata. Amma aya ta ɗauke da gaskiyar kimiyya: ta nuna cewa fata ita ce wurin ji na zafi — ba tsoka ko kashi ba. Masana kimiyya sun tabbatar: cutaneous nociceptors (jijiyoyin ji na zafi) suna cikin fata. Idan an ƙone fata sosai (third-degree burn), mutumin ba ya ji zafi — neurons sun lalace. Wannan ilimi ya zo kafin a gano shi.",
+sc:"Ibn Kathir · Al-Razi"},
+{id:18,s:"sci bio",t:"sci",ref:"An-Nahl 16:68-69",top:"Kudan Zuma da Maganin Zuma — Antibacterial",
+ar:"وَأَوْحَىٰ رَبُّكَ إِلَى ٱلنَّحْلِ أَنِ ٱتَّخِذِى مِنَ ٱلْجِبَالِ بُيُوتًا يَخْرُجُ مِنۢ بُطُونِهَا شَرَابٌ مُّخْتَلِفٌ أَلْوَٰنُهُۥ فِيهِ شِفَآءٌ لِّلنَّاسِ",
+tr:"\"Ubangijinka Ya yi wahayi ga kudan zuma... yana fita daga cikin ƙwayensa ruwa mai launuka daban-daban, a ciki akwai magani ga mutane.\"",
+tf:"Al-Qurtubi ya ce 'shifa'un li-l-nas' yana nufin magani ga mutane. Binciken zamani ya tabbatar: zuma yana ɗauke da hydrogen peroxide, gluconic acid, da methylglyoxal — masu kashe ƙwayoyin cuta (antibacterial). An yi amfani da shi wajen yaƙi da MRSA (superbug). WHO ta amince da zuma a matsayin magani na halitta.",
+sc:"Ibn Kathir · Al-Qurtubi"},
+{id:19,s:"sci bio",t:"sci",ref:"An-Nahl 16:66",top:"Samar da Madara — Milk Biosynthesis",
+ar:"نُّسْقِيكُم مِّمَّا فِى بُطُونِهِۦ مِنۢ بَيْنِ فَرْثٍ وَدَمٍ لَّبَنًا خَالِصًا سَآئِغًا لِّلشَّـٰرِبِينَ",
+tr:"\"Muna baku sha daga cikin ciki (shanu), daga tsakanin taɓarɓarewa da jini, madara tsantsa mai daɗin sha.\"",
+tf:"Ibn Kathir ya bayyana cewa daga tsakanin naɗi mai narkar abinci (farth) da jini, Allah Ya halicci madara tsantsa. Kimiyya ta tabbatar: mammary glands suna ɗaukar abubuwa daga jini (amino acids, glucose, fatty acids) sai su samar da madara ta hanyar biosynthesis. Madara ba ta da alaƙar taɓarɓarewa ita kanta amma ta fito daga wannan tsari — daidai da aya.",
+sc:"Ibn Kathir · Al-Tabari"},
+{id:20,s:"sci bio",t:"sci",ref:"Ya-Sin 36:36",top:"Kowa a Duniya yana Nau'i Biyu — Pairs in Nature",
+ar:"سُبْحَـٰنَ ٱلَّذِى خَلَقَ ٱلْأَزْوَٰجَ كُلَّهَا مِمَّا تُنۢبِتُ ٱلْأَرْضُ وَمِنْ أَنفُسِهِمْ وَمِمَّا لَا يَعْلَمُونَ",
+tr:"\"Tsarki ya tabbata ga wanda Ya halicci nau'i biyu duka — daga abin da ƙasa take tsiro da shi, da daga kansu, da daga abin da ba su sani ba.\"",
+tf:"Al-Tabari ya bayyana 'azwaj' (nau'i biyu) yana nufin namiji da mace. Amma 'mam la ya'lamun' (abin da ba su sani ba) yana nufin nau'i biyu da ba a sani ba tukuna. Masana kimiyya sun gano: proton da electron (nau'i biyu na caji), matter da antimatter, da kuma particles da antiparticles — duka sun yi daidai da wannan ayar.",
+sc:"Al-Tabari · Al-Qurtubi"},
+{id:21,s:"sci bio",t:"sci",ref:"An-Naml 27:18",top:"Sadarwar Tururuwa — Ant Communication",
+ar:"حَتَّىٰٓ إِذَآ أَتَوْا۟ عَلَىٰ وَادِ ٱلنَّمْلِ قَالَتْ نَمْلَةٌ يَـٰٓأَيُّهَا ٱلنَّمْلُ ٱدْخُلُوا۟ مَسَـٰكِنَكُمْ لَا يَحْطِمَنَّكُمْ سُلَيْمَـٰنُ وَجُنُودُهُۥ",
+tr:"\"Har sai sun zo kwarin tururuwa, sai tururuwa ɗaya ta ce: Ya tururuwa! Ku shiga gidajenku, kada Sulaiman da sojojinsa su tattake ku.\"",
+tf:"Aya ta nuna tururuwa suna da cikakkiyar hanyar sadarwa, ƙwarewar fahimtar haɗari, da tsarin zamantakewa. Masana entomology sun tabbatar: tururuwa suna sadarwa ta hanyar pheromones (sunayen sinadarai), vibrations, da antenna contact. Suna iya gane haɗari kuma su tura gargaɗi ga duk mulkin. Al-Tabari ya ce Allah Ya ba su hankali na musamman.",
+sc:"Al-Tabari · Ibn Kathir"},
+{id:22,s:"sci astro",t:"sci",ref:"Al-Anbiya 21:33",top:"Rana da Wata a Kewaye — Orbits",
+ar:"وَهُوَ ٱلَّذِى خَلَقَ ٱلَّيْلَ وَٱلنَّهَارَ وَٱلشَّمْسَ وَٱلْقَمَرَ كُلٌّ فِى فَلَكٍ يَسْبَحُونَ",
+tr:"\"Shi ne wanda Ya halicci dare da yini da rana da wata. Kowanensu yana iyo a cikin falaki (orbit).\"",
+tf:"Ibn Kathir ya bayyana kalmar 'yashahun' (suna iyo) tana nuna duk taurari suna motsi a cikin nasu hanyoyin. A lokacin da yawa sun tsammanin rana da wata sun tsaya, amma Qur'ani ya tabbatar suna kewaye. Masana kimiyya sun tabbatar: rana kanta tana kewaya tsakiyar galaxy a saurin kilomita 220,000 kowane awa.",
+sc:"Ibn Kathir · Al-Tabari"},
+{id:23,s:"sci astro",t:"sci",ref:"Yunus 10:5",top:"Hasken Rana vs Hasken Wata — Reflected Light",
+ar:"هُوَ ٱلَّذِى جَعَلَ ٱلشَّمْسَ ضِيَآءً وَٱلْقَمَرَ نُورًا",
+tr:"\"Shi ne wanda Ya sanya rana ta zama mai haske (diya) da wata ya zama mai haske (nur).\"",
+tf:"Ibn Kathir ya nuna bambanci tsakanin 'diya' (hasken kai — rana) da 'nur' (hasken da ya karɓa daga wani — wata). Rana tana da nasa haske ta zama tauraro mai ƙonawa. Wata yana nuna hasken da ya karɓa daga rana kawai — ba ya haskawa da kansa. Masana sun tabbatar wannan bambanci wanda aya ta nuna sama da shekaru dubu kafin telescopes.",
+sc:"Ibn Kathir · Al-Qurtubi"},
+{id:24,s:"sci astro",t:"sci",ref:"Ya-Sin 36:38",top:"Rana tana Kewaye — Sun's Galactic Orbit",
+ar:"وَٱلشَّمْسُ تَجْرِى لِمُسْتَقَرٍّ لَّهَا ذَٰلِكَ تَقْدِيرُ ٱلْعَزِيزِ ٱلْعَلِيمِ",
+tr:"\"Rana tana gudu zuwa wuri mai tsayawa a gare ta. Wannan kiyasin Mabuwayi Masani.\"",
+tf:"Al-Fakhr al-Razi ya bayyana 'mustaqarr' tana nufin wuri na tsayawa. Masana kimiyya sun tabbatar: rana tana kewaye tsakiyar galaxy (Milky Way) a saurin kilomita 220,000 a cikin awa ɗaya. Har ila yau tana motsi zuwa wata 'solar apex' — wuri da ke nuna jagorancin motsin tsarin rana duka.",
+sc:"Al-Fakhr Al-Razi · Ibn Kathir"},
+{id:25,s:"sci astro",t:"sci",ref:"At-Tariq 86:1-3",top:"Tauraron da ke Kwandiya — Pulsar",
+ar:"وَٱلسَّمَآءِ وَٱلطَّارِقِ وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ ٱلنَّجْمُ ٱلثَّاقِبُ",
+tr:"\"Ina rantsuwa da sama da mai ƙwanɗiya. Me ya sanar da kai me mai ƙwanɗiya yake? Tauraro mai huda.\"",
+tf:"Ibn Kathir ya bayyana 'al-thaqib' da tauraro mai haske mai ƙarfi. Masana kimiyya a 1967 (Jocelyn Bell Burnell) sun gano pulsars — taurarin neutron da ke fitar da raƙuman rediyo a kai-kai (pulsating rapidly). Kalmar 'tariq' yana nufin mai ƙwanɗiya — daidai da tsarin pulsar. 'Thaqib' (mai huda) yana nufin gamma ray jets masu ƙarfi da pulsars ke fitar da su.",
+sc:"Ibn Kathir · Al-Qurtubi"},
+{id:26,s:"sci phys",t:"sci",ref:"Al-Hijr 15:22",top:"Iska a Matsayin Mai Pollination — Wind Pollination",
+ar:"وَأَرْسَلْنَا ٱلرِّيَـٰحَ لَوَٰقِحَ فَأَنزَلْنَا مِنَ ٱلسَّمَآءِ مَآءً فَأَسْقَيْنَـٰكُمُوهُ",
+tr:"\"Kuma Muka aika iskoki masu ɗauke da haihuwar tsire-tsire (pollination), sai Muka saukar da ruwa daga sama, sai Muka baku sha.\"",
+tf:"Al-Tabari ya bayyana 'lawaqih' yana nufin iskoki masu ɗauke da pollen — abin da ke hana tsire-tsire su haifu. Masana botany sun tabbatar: nau'ukan shuke-shuke da yawa (conifers, grasses, da sauransu) suna dogara ga iska don ɗaukar pollen. Wannan tsarin pollination ta iska ya zo a Qur'ani kafin masana botany su gano shi.",
+sc:"Al-Tabari · Ibn Kathir"},
+{id:27,s:"sci phys",t:"sci",ref:"Ar-Ra'd 13:12-13",top:"Walkiya da Aradu — Lightning & Thunder",
+ar:"هُوَ ٱلَّذِى يُرِيكُمُ ٱلْبَرْقَ خَوْفًا وَطَمَعًا وَيُنشِئُ ٱلسَّحَابَ ٱلثِّقَالَ وَيُسَبِّحُ ٱلرَّعْدُ بِحَمْدِهِۦ",
+tr:"\"Shi ne wanda yake nuna muku walƙiya don tsoro da begen ruwan sama, kuma Ya ƙirƙiri giragizai masu nauyi. Kuma aradu yana tasbihin yabonsa.\"",
+tf:"Al-Qurtubi ya bayyana walƙiya (barq) da aradu (ra'd) suna faruwa a cikin giragizai masu nauyi (cumulonimbus). Masana kimiyya sun tabbatar: lightning tana faruwa lokacin da electric charge a cikin giragizai ya kai mataki — sai lightning bolt ya fita (electrical discharge) voltages 100–300 million. Aradu shi ne sauti daga sauri faɗuwar iska bayan lightning.",
+sc:"Al-Qurtubi · Al-Tabari"},
+{id:28,s:"sci phys",t:"sci",ref:"Al-Qamar 54:49",top:"Kome An Halitta da Takamaiman Kiyasi — Fine-Tuning",
+ar:"إِنَّا كُلَّ شَىْءٍ خَلَقْنَـٰهُ بِقَدَرٍ",
+tr:"\"Lalle Mu, kowane abu Muka halicce shi da kiyasi (precise measure).\"",
+tf:"Ibn Kathir ya bayyana 'qadar' yana nufin takamaiman kiyasi — duk halittu na da tsari da daidaito. Masana kimiyya sun gano cewa constants na yanayi (speed of light, gravitational constant, Planck's constant) duka sun kasance cikin daidaitattun ƙimar da ke ba da damar rayuwa ta kasance. Idan kowane constant ya canza ko kaɗan, rayuwa ba za ta yiwu ba — wannan masana kimiyya ke kira 'fine-tuning of the universe.'",
+sc:"Ibn Kathir · Al-Qurtubi"},
+{id:29,s:"sci phys",t:"sci",ref:"Ar-Rahman 55:7-9",top:"Daidaito da Ma'auni — Conservation Laws",
+ar:"وَٱلسَّمَآءَ رَفَعَهَا وَوَضَعَ ٱلْمِيزَانَ أَلَّا تَطْغَوْا۟ فِى ٱلْمِيزَانِ وَأَقِيمُوا۟ ٱلْوَزْنَ بِٱلْقِسْطِ",
+tr:"\"Kuma sama Ya ɗaga ta, kuma Ya sanya ma'auni. Domin kada ku yi wuce gona da iri a cikin ma'auni. Kuma ku daidaita sikeli da gaskiya.\"",
+tf:"Al-Tabari ya bayyana 'mizan' da daidaito da ma'auni a cikin halittu. Masana kimiyya sun tabbatar da ƙa'idodin conservation — conservation of mass, energy, da momentum. Babu abin da ya ɓace daga tsarin duniya — kome yana canzawa kawai ba ɓacewa. Wannan daidaito shine asasin dukkan injiniya da Physics.",
+sc:"Al-Tabari · Al-Qurtubi"},
+{id:30,s:"sci phys",t:"sci",ref:"Al-Hijr 15:19",top:"Daidaiton Kasa da Halittu — Balanced Ecosystem",
+ar:"وَٱلْأَرْضَ مَدَدْنَـٰهَا وَأَلْقَيْنَا فِيهَا رَوَٰسِىَ وَأَنۢبَتْنَا فِيهَا مِن كُلِّ شَىْءٍ مَّوْزُونٍ",
+tr:"\"Kuma ƙasa Muka miƙa ta, Muka jefar a cikinta duwatsu, kuma Muka naso a cikinta daga kowane abu mai daidaito (mawzun).\"",
+tf:"Al-Qurtubi ya bayyana 'mawzun' yana nufin daidaitacce — kowane abu yana da kiyasinsa na halitta. Wannan ya yi ishara ga ecosystem balance — daidaito tsakanin nau'ikan halittu. Masana ecology sun tabbatar: canza nau'i ɗaya a cikin yanayi yana shafar dukkan tsarin. Har ila yau, sunayen sinadari a ƙasa suna daidaitaccen kiyasi wanda ke bada damar tsire-tsire su bunƙasa.",
+sc:"Al-Qurtubi · Al-Tabari"},
+// ===== INJINIYA =====
+{id:31,s:"eng mat",t:"eng",ref:"Al-Hadid 57:25",top:"Karfe — Kayan Aikin Injiniya na Farko (Iron/Steel)",
+ar:"وَأَنزَلْنَا ٱلْحَدِيدَ فِيهِ بَأْسٌ شَدِيدٌ وَمَنَـٰفِعُ لِلنَّاسِ وَلِيَعْلَمَ ٱللَّهُ مَن يَنصُرُهُۥ وَرُسُلَهُۥ بِٱلْغَيْبِ",
+tr:"\"Kuma Muka saukar da ƙarfe, a ciki akwai ƙarfi mai ƙarfi da amfanin da yawa ga mutane.\"",
+tf:"Ibn Kathir ya bayyana ƙarfe yana da faiɗa ta yawa — kayan ginin mafi yawa a duniya (iron/steel). An yi amfani da shi a gidaje, gadoji, motoci, injuna, da kayan lantarki. Al-Qurtubi ya ce 'manafi'u li-l-nas' (amfanin da yawa ga mutane) yana nuna faffadan amfanin ƙarfe wanda injiniya ta zamani ta gina kanta a kansa.",
+sc:"Ibn Kathir · Al-Qurtubi"},
+{id:32,s:"eng mat",t:"eng",ref:"Al-Kahf 18:96",top:"Hada Karfe da Tagulla — Alloy/Smelting",
+ar:"ءَاتُونِى زُبَرَ ٱلْحَدِيدِ حَتَّىٰٓ إِذَا سَاوَىٰ بَيْنَ ٱلصَّدَفَيْنِ قَالَ ٱنفُخُوا۟ حَتَّىٰٓ إِذَا جَعَلَهُۥ نَارًا قَالَ ءَاتُونِىٓ أُفْرِغْ عَلَيْهِ قِطْرًا",
+tr:"\"Ka kawo min ɗimbin ƙarfe, har sai Ya daidaita tsakanin gefen biyu, Ya ce: Ku hura, har sai Ya sanya shi a wuta, Ya ce: Ku kawo mini tagulla mai narkewa domin in zuba a kanta.\"",
+tf:"Al-Tabari ya bayyana cewa Dhul-Qarnayn ya haɗa ƙarfe da tagulla (qitran = molten copper) waje ɗaya don ya gina babban bango. Wannan misalin ƙirƙirar alloy (haɗaɗɗen ƙarfe biyu ko fiye) da smelting da casting — dukkan su sune ginshiƙan masana'antar kayan aiki (materials engineering) na zamani.",
+sc:"Al-Tabari · Ibn Kathir"},
+{id:33,s:"eng mat",t:"eng",ref:"Saba 34:10-11",top:"Dawud — Samar da Sulke na Karfe (Precision Manufacturing)",
+ar:"وَأَلَنَّا لَهُ ٱلْحَدِيدَ أَنِ ٱعْمَلْ سَـٰبِغَـٰتٍ وَقَدِّرْ فِى ٱلسَّرْدِ",
+tr:"\"Kuma Muka hana ƙarfe ya yi taurin kai a gare shi. Ka yi sulke cikakka kuma ka yi kiyasi a haɗawar zobe-zobe.\"",
+tf:"Ibn Kathir ya bayyana Allah Ya koyar wa Annabi Dawud metallurgy. Kalmar 'qaddir fi-l-sard' yana nufin tsara daidaito a haɗawar zoben sulke (chainmail). Wannan yana buƙatar precision engineering — kowane zobe dole ya kasance daidai don sulken ya iya kare mai sawa. Wannan shine farkon manufacturing engineering da quality control.",
+sc:"Ibn Kathir · Al-Qurtubi"},
+{id:34,s:"eng mat",t:"eng",ref:"An-Nahl 16:81",top:"Allah Ya Ba Mu Kayan Kariya — Material Science",
+ar:"وَٱللَّهُ جَعَلَ لَكُم مِّمَّا خَلَقَ ظِلَـٰلًا وَجَعَلَ لَكُم مِّنَ ٱلْجِبَالِ أَكْنَـٰنًا وَجَعَلَ لَكُمْ سَرَٰبِيلَ تَقِيكُمُ ٱلْحَرَّ وَسَرَٰبِيلَ تَقِيكُم بَأْسَكُمْ",
+tr:"\"Kuma Allah Ya sanya muku daga abin da Ya halicci inuwa, kuma Ya sanya muku daga duwatsu wuraren mafaka, kuma Ya sanya muku kaya masu kare ku daga zafi da kaya masu kare ku a yaƙi.\"",
+tf:"Al-Qurtubi ya bayyana aya tana koya wa ɗan adam yin amfani da abubuwan halitta don kare kansa — asalin material science da textile engineering. Yau injiniya na ci gaba da wannan ta hanyar advanced materials: Kevlar (bulletproof), carbon fiber (lightweight), da ceramic armor (heat-resistant) — duka an ƙirƙira su daga neman kayan kare jiki.",
+sc:"Al-Qurtubi · Al-Tabari"},
+{id:35,s:"eng civ",t:"eng",ref:"Al-Kahf 18:94-95",top:"Ginin Bango Mai Karfi — Large-Scale Construction",
+ar:"قَالَ مَا مَكَّنِّى فِيهِ رَبِّى خَيْرٌ فَأَعِينُونِى بِقُوَّةٍ أَجْعَلْ بَيْنَكُمْ وَبَيْنَهُمْ رَدْمًا",
+tr:"\"Ya ce: Abin da Ubangijina Ya ba ni shi ne mafi alheri. Ku taimake ni da ƙarfi, zan sanya tsakaninku da tsakaninsu garu (babban bango).\"",
+tf:"Ibn Kathir ya bayyana cewa Dhul-Qarnayn ya gina babban garu don kare jama'a daga Gog da Magog. Wannan babban aiki na civil engineering ya ƙunshi: shirin tattara albarkatun ƙasa (ƙarfe da tagulla), shirin aikin gina da ma'aikata da yawa, da tsarin kera a matakai. Wannan tsarin ya yi daidai da yadda ake gudanar da manyan ayyukan gini (construction projects) a yau.",
+sc:"Ibn Kathir · Al-Tabari"},
+{id:36,s:"eng civ",t:"eng",ref:"Saba 34:15-16",top:"Madmar Saba (Marib Dam) — Hydraulic Engineering",
+ar:"لَقَدْ كَانَ لِسَبَإٍ فِى مَسْكَنِهِمْ ءَايَةٌ جَنَّتَانِ عَن يَمِينٍ وَشِمَالٍ",
+tr:"\"Lalle, a garin mazauninsu ga mutanen Saba akwai alama (ni'ima) — lambuna biyu daga dama da hagu.\"",
+tf:"Masana tarihi da archaeology sun tabbatar da wanzuwar Madmar Marib a Yemen (shekaru 2,700 da suka wuce) — ɗaya daga cikin manyan madaman zamanin da. Madmar ta ba mutanen Saba ikon sa ruwa ga filayen dubu. Ibn Kathir ya bayyana yadda su ka yi kimarsa har Allah Ya halaka ta da ambaliya. Marib dam ta yi wahayi ga hydraulic engineering na zamani.",
+sc:"Ibn Kathir · Al-Tabari"},
+{id:37,s:"eng civ",t:"eng",ref:"Al-Qasas 28:38",top:"Ginin Hasumiya — Ancient Tower Engineering",
+ar:"وَقَالَ فِرْعَوْنُ يَـٰهَـٰمَـٰنُ ٱبْنِ لِى صَرْحًا لَّعَلِّىٓ أَبْلُغُ ٱلْأَسْبَـٰبَ",
+tr:"\"Kuma Fir'auna ya ce: Ya Haman! Ka gina mini hasumiya mai tsawo domin in kai hanyoyi (na sama).\"",
+tf:"Al-Tabari ya bayyana 'sarh' a matsayin hasumiya mai tsayi. Wannan yana nuna wanzuwar tsohon al'adar ginin hasumiyoyi da masana'antar gini mai ƙwarewa a zamanin da. Masana archaeology sun tabbatar da wanzuwar manyan gine-ginen Masar (pyramids, obelisks). Yau, ɗabi'ar ginin skyscrapers ta ci gaba daga wannan tsohon al'ada ta ƙirƙiran hasumiyoyi.",
+sc:"Al-Tabari · Al-Qurtubi"},
+{id:38,s:"eng mec",t:"eng",ref:"Ya-Sin 36:41-42",top:"Jiragen Ruwa — Naval/Mechanical Engineering",
+ar:"وَءَايَةٌ لَّهُمْ أَنَّا حَمَلْنَا ذُرِّيَّتَهُمْ فِى ٱلْفُلْكِ ٱلْمَشْحُونِ وَخَلَقْنَا لَهُم مِّن مِّثْلِهِۦ مَا يَرْكَبُونَ",
+tr:"\"Kuma alama ce gare su cewa Muka ɗauke zuriyarsu a cikin jirgin ruwa mai ɗauke da kaya, kuma Muka halitta musu na kamancen sa abin hawa.\"",
+tf:"Al-Tabari ya bayyana 'mithlihi ma yarkabun' (kamancen sa abin hawa) yana ishara zuwa ga kowane nau'in abin hawa da mutum zai ƙirƙira bayan jiragen ruwa — wanda ya ƙunshi motoci, jiragen sama, da rocketships. Wannan yana nuna cewa fasahar jiragen ruwa ita ce mahaifiyar dukkan injiniyar abin hawa da mutum ya ƙirƙira.",
+sc:"Al-Tabari · Ibn Kathir"},
+{id:39,s:"eng mec",t:"eng",ref:"Al-Anbiya 21:81",top:"Iska a Matsayin Makamashi — Wind Energy",
+ar:"وَلِسُلَيْمَـٰنَ ٱلرِّيحَ عَاصِفَةً تَجْرِى بِأَمْرِهِۦٓ إِلَى ٱلْأَرْضِ ٱلَّتِى بَـٰرَكْنَا فِيهَا",
+tr:"\"Kuma ga Sulaiman (Muka hore) iska mai ƙarfi, tana gudu da umurnin sa zuwa ƙasar da Muka albarkace ta.\"",
+tf:"Ibn Kathir ya bayyana Allah Ya sanya iska a ƙarƙashin ikon Sulaiman don ya tafi inda ya so. Daga mahangar injiniya, wannan yana nuna manufar amfani da iska a matsayin makamashi (wind energy). Yau, wind turbines sun zama ɗaya daga cikin mafitar renewable energy mafi mahimmanci — suna samar da wutar lantarki ba tare da gurbata muhalli ba.",
+sc:"Ibn Kathir · Al-Fakhr Al-Razi"},
+{id:40,s:"eng mec",t:"eng",ref:"Saba 34:12",top:"Amfani da Iska a Tafiya Nesa — Wind Transport",
+ar:"وَلِسُلَيْمَـٰنَ ٱلرِّيحَ غُدُوُّهَا شَهْرٌ وَرَوَاحُهَا شَهْرٌ",
+tr:"\"Kuma ga Sulaiman (Muka hore) iska — tafiyar safiyarta wata ɗaya, kuma dawowarta da yamma wata ɗaya.\"",
+tf:"Al-Tabari ya bayyana cewa iska tana ɗaukar Sulaiman nesa da yawa cikin gajeren lokaci. Wannan yana nuna manufar fasaha da ke baiwa ɗan adam ikon tafiya nesa ta amfani da makamashi na waje. Injiniyar jiragen sama da jiragen ruwa na zamani sun gina na'urorin da ke amfani da makamashin iska da iskar gas don tafiya nesa cikin ƙarancin lokaci.",
+sc:"Al-Tabari · Ibn Kathir"},
+{id:41,s:"eng mec",t:"eng",ref:"Al-Hajj 22:65",top:"Jiragen Ruwa a Teku — Buoyancy/Fluid Mechanics",
+ar:"أَلَمْ تَرَ أَنَّ ٱللَّهَ سَخَّرَ لَكُم مَّا فِى ٱلْأَرْضِ وَٱلْفُلْكَ تَجْرِى فِى ٱلْبَحْرِ بِأَمْرِهِۦ",
+tr:"\"Shin ba ka gani ba cewa Allah Ya hore muku abin da ke cikin ƙasa, kuma jiragen ruwa suna gudu a cikin teku da umurninsa?\"",
+tf:"Al-Qurtubi ya bayyana 'bi-amrihi' (da umurninsa) yana nufin ta dokokin halitta — buoyancy (ikon iyo), fluid dynamics, da aerodynamics. Injiniya ta zamani ta bunkasa duk waɗannan dokokin: Archimedes' principle (buoyancy), Reynolds number (fluid flow), da Bernoulli's principle — duka an gano su ta hanyar nazarin abin da Allah Ya halitta.",
+sc:"Al-Qurtubi · Ibn Kathir"},
+{id:42,s:"eng mec",t:"eng",ref:"An-Naml 27:17",top:"Tsarin Soji na Sulaiman — Systems Engineering",
+ar:"وَحُشِرَ لِسُلَيْمَـٰنَ جُنُودُهُۥ مِنَ ٱلْجِنِّ وَٱلْإِنسِ وَٱلطَّيْرِ فَهُمْ يُوزَعُونَ",
+tr:"\"Kuma an tattara wa Sulaiman sojojinsa daga aljanu da mutane da tsuntsaye, sai aka tsara su a cikin dakarunsu.\"",
+tf:"Ibn Kathir ya bayyana 'yuzaun' yana nufin an tsara su cikin oda — kowanensu a wurinsa na daidai. Wannan misalin tsarin soji yana nuna ƙwarewar systems engineering: tsarawa (organizing), daidaitawa (coordinating), da sarrafa (controlling) nau'ikan abubuwa daban-daban a cikin tsari ɗaya. Wannan shine asasin systems engineering da project management na zamani.",
+sc:"Ibn Kathir · Al-Tabari"},
+{id:43,s:"eng elc",t:"eng",ref:"Ar-Ra'd 13:12",top:"Walkiya — Lantarki na Halitta (Natural Electricity)",
+ar:"هُوَ ٱلَّذِى يُرِيكُمُ ٱلْبَرْقَ خَوْفًا وَطَمَعًا وَيُنشِئُ ٱلسَّحَابَ ٱلثِّقَالَ",
+tr:"\"Shi ne wanda yake nuna muku walƙiya don tsoro da begen ruwan sama, kuma Ya ƙirƙiri giragizai masu nauyi.\"",
+tf:"Al-Qurtubi ya bayyana walƙiya a matsayin nau'in ƙarfin halitta. Lightning bolt ɗaya yana ɗauke da wutar lantarki mai voltages 100–300 million volts da amperage 30,000 amps. Benjamin Franklin (1752) ne ya fahimci walƙiya a matsayin electricity kuma ya ƙirƙira lightning rod. Wannan fahimta ta bude kofa ga dukkan injiniyar lantarki (electrical engineering).",
+sc:"Al-Qurtubi · Al-Tabari"},
+{id:44,s:"eng elc",t:"eng",ref:"Al-Baqarah 2:19-20",top:"Walkiya Mai Karfi — EMP/Electrical Surge",
+ar:"يَكَادُ ٱلْبَرْقُ يَخْطَفُ أَبْصَـٰرَهُمْ كُلَّمَا أَضَآءَ لَهُم مَّشَوْا۟ فِيهِ وَإِذَآ أَظْلَمَ عَلَيْهِمْ قَامُوا۟",
+tr:"\"Walƙiyar tana kusa ta kwace ganinsu. Duk yadda ta haskaka musu suka yi tafiya a cikinta, kuma idan ya yi musu duhu suka tsaya.\"",
+tf:"Al-Razi ya bayyana ƙarfin walƙiya. Daga mahangar electrical engineering, lightning tana samar da electromagnetic pulse (EMP) mai ƙarfi wanda zai iya ɓata na'urorin lantarki. Wannan shi ne dalilin da ya sa injiniya ta zamani ke gina lightning rod, surge protectors, da Faraday cages don kare na'urori daga walƙiya.",
+sc:"Al-Fakhr Al-Razi · Ibn Kathir"},
+{id:45,s:"eng elc",t:"eng",ref:"Ya-Sin 36:80",top:"Wuta Daga Itace Mai Kore — Photosynthesis/Stored Energy",
+ar:"ٱلَّذِى جَعَلَ لَكُم مِّنَ ٱلشَّجَرِ ٱلْأَخْضَرِ نَارًا فَإِذَآ أَنتُم مِّنْهُ تُوقِدُونَ",
+tr:"\"Wanda Ya sanya muku daga itace mai kore wuta, don ku ƙona.\"",
+tf:"Ibn Kathir ya bayyana aya tana nuna ikon Allah wanda Ya sanya wuta ta kasance a cikin itace mai kore da ruwa. Daga mahangar kimiyya: itace yana ajiye makamashi ta photosynthesis (CO2 + H2O → glucose + O2 ta amfani da hasken rana). Yana sakawa wannan makamashi lokacin da ake ƙonawa. Wannan shine asalin coal, petroleum, da dukkan fossil fuels.",
+sc:"Ibn Kathir · Al-Qurtubi"},
+{id:46,s:"eng elc",t:"eng",ref:"An-Nahl 16:12",top:"Taurari na Jagoranci — Navigation/GPS",
+ar:"وَسَخَّرَ لَكُمُ ٱلَّيْلَ وَٱلنَّهَارَ وَٱلشَّمْسَ وَٱلْقَمَرَ وَٱلنُّجُومُ مُسَخَّرَٰتٌ بِأَمْرِهِۦٓ",
+tr:"\"Kuma Ya hore muku dare da yini da rana da wata, kuma taurari suna ƙarƙashin umarninsa.\"",
+tf:"Al-Tabari ya bayyana cewa taurari suna yin amfani iri daban-daban ga mutane, ɗaya daga cikinsu shine jagoranci a tafiya (navigation). Masana injiniya sun ci gaba da wannan ta hanyar GPS (Global Positioning System) wanda ke amfani da tauraron ɗan adam (satellites) a maimakon taurarin halitta. Aya ta yi wahayi ga dukkan fasahar kewaya na zamani.",
+sc:"Al-Tabari · Ibn Kathir"},
+{id:47,s:"eng mcha",t:"eng",ref:"Saba 34:12-13",top:"Aiki Kai-Kai na Aljanu — Automation/Robotics",
+ar:"وَمِنَ ٱلْجِنِّ مَن يَعْمَلُ بَيْنَ يَدَيْهِ بِإِذْنِ رَبِّهِۦ يَعْمَلُونَ لَهُۥ مَا يَشَآءُ مِن مَّحَـٰرِيبَ وَتَمَـٰثِيلَ وَجِفَانٍ كَٱلْجَوَابِ وَقُدُورٍ رَّاسِيَـٰتٍ",
+tr:"\"Kuma daga aljanu waɗanda suke aiki a gabansa. Suna masa abin da ya so daga gidaje masu ɗaukaka, da hotunan zane, da manyan kwano kamar Tafkuna, da tukwane masu tsaye.\"",
+tf:"Ibn Kathir ya bayyana cewa aljanu suna aiki a kai-kai don Sulaiman ba tare da sa hannun kowa a kowane mataki ba. Wannan yana wakiltar manufar automation — na'urorin da ke aiki kai-kai. Yau, robotic systems da automated factories (kamar Tesla factories) suna yin aikin sana'a ba tare da ɗan adam ya sarrafa kowane mataki ba.",
+sc:"Ibn Kathir · Al-Tabari"},
+{id:48,s:"eng mcha",t:"eng",ref:"Sad 38:37-38",top:"Masu Ginin Kai-Kai — Construction Robots/ROVs",
+ar:"وَٱلشَّيَـٰطِينَ كُلَّ بَنَّآءٍ وَغَوَّاصٍ وَءَاخَرِينَ مُقَرَّنِينَ فِى ٱلْأَصْفَادِ",
+tr:"\"Da aljanu — masu gini duka da masu nutsewa — da wasu da aka ɗaure a cikin sarƙoƙi.\"",
+tf:"Al-Qurtubi ya bayyana cewa aljanu masu gini suna gina abubuwa iri daban-daban, kuma masu nutsewa suna fitar da duwatsu da lu'u-lu'u daga zurfin teku. Daga mahangar mechatronics: construction robots (masu gini a haɗarin wurare) da underwater ROVs (Remotely Operated Vehicles) waɗanda yau injiniya ke amfani da su don gina da haƙawa a wurare masu haɗari.",
+sc:"Al-Qurtubi · Ibn Kathir"},
+{id:49,s:"eng mcha",t:"eng",ref:"An-Naml 27:28-29",top:"Sakon Nesa — Communication Systems",
+ar:"ٱذْهَب بِّكِتَـٰبِى هَـٰذَا فَأَلْقِهْ إِلَيْهِمْ ثُمَّ تَوَلَّ عَنْهُمْ فَٱنظُرْ مَاذَا يَرْجِعُونَ",
+tr:"\"Ka je da wannan wasiƙata ku jefar da ita gare su, sai ka nisanta daga gare su, ka lura da abin da za su mayar.\"",
+tf:"Al-Tabari ya bayyana cewa Sulaiman ya aika saƙo ta hanyar tsuntsu (hudhud) zuwa ga Bilqis, sarauniyar Saba, don ya karɓi amsarta. Wannan yana nuna manufar communication system — isar da saƙo daga wani zuwa wani, jira martani. Yau, wannan ya ci gaba zuwa telegraph, telephone, email, da instant messaging.",
+sc:"Al-Tabari · Ibn Kathir"},
+{id:50,s:"eng mcha",t:"eng",ref:"An-Naml 27:38-40",top:"Sauri Isar da Abu — Rapid Deployment Technology",
+ar:"قَالَ يَـٰٓأَيُّهَا ٱلْمَلَؤُا۟ أَيُّكُمْ يَأْتِينِى بِعَرْشِهَا قَبْلَ أَن يَأْتُونِى مُسْلِمِينَ",
+tr:"\"Ya ce: Ku shugabanni! Wane cikinku zai kawo mini kursiyinta kafin su zo wurina suna musulmi?\"",
+tf:"Al-Tabari ya bayyana cewa wanda ya san ilimi daga Littafi ya ce zai kawo kursiyyin a lokacin da Sulaiman ya taga idanunsa — sauri mai ban mamaki. Ibn Kathir ya faɗi wannan mu'ujiza ce ta Allah. Daga mahangar mechatronics da advanced technology, aya ta yi wahayi ga manufar 'rapid deployment' da fast logistics — isar da abu a sauri da daidaito wanda injiniya ta zamani ke bunkasa.",
+sc:"Al-Tabari · Ibn Kathir"},
+{id:51,s:"eng mcha",t:"eng",ref:"Al-Anbiya 21:80",top:"Allah Ya Koyar da Yin Sulke — Technology Transfer",
+ar:"وَعَلَّمْنَـٰهُ صَنْعَةَ لَبُوسٍ لَّكُمْ لِتُحْصِنَكُم مِّنۢ بَأْسِكُمْ",
+tr:"\"Kuma Muka koya masa sana'ar yin tufafi (sulke) a gare ku don ya kare ku daga yaƙinku.\"",
+tf:"Ibn Kathir ya bayyana Allah Ya koyar wa Annabi Dawud yadda ake kera sulke na ƙarfe (chainmail) don kare soji. Kalmar 'sana'a' (manufacturing) yana ishara zuwa ga tsarin masana'antu da technology transfer — Allah Ya koyar wa mutum fasaha mai amfani. Yau, injiniya ta ci gaba: daga chainmail zuwa Kevlar bulletproof vests da powered exoskeletons na soji.",
+sc:"Ibn Kathir · Al-Qurtubi"},
+{id:52,s:"eng elc",t:"eng",ref:"An-Nur 24:35",top:"Tsarin Haske — Optics & Light Engineering",
+ar:"ٱللَّهُ نُورُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ مَثَلُ نُورِهِۦ كَمِشْكَوٰةٍ فِيهَا مِصْبَاحٌ",
+tr:"\"Allah ne hasken sammai da ƙasa. Misalin hasken Sa kamar kumfa (lantern) a cikinta fitila.\"",
+tf:"Al-Ghazali ya yi sharhi mai tsawo kan aya ta haske. Al-Fakhr al-Razi ya bayyana misalin kumfa (mashkat), gilashi (zujaja), da fitila (misbah) yana bayyana tsarin optical system wanda yake da resonant cavity, transparent medium, da light source — daidai da yadda fiber optics da lasers ke aiki. Optics engineering ta zamani ta gina kanta a kan waɗannan ƙa'idodi.",
+sc:"Al-Ghazali · Al-Fakhr Al-Razi"}
+];
+
+const SUBS={cosmo:"A. Halittar Duniya",hydro:"B. Ilimin Ruwa",geo:"C. Ilimin Kasa",bio:"D. Ilimin Rayuwa",astro:"E. Ilimin Sama",phys:"F. Yanayi da Physics",mat:"G. Kayan Aiki",civ:"H. Injiniyan Gine-gine",mec:"I. Injiniyan Inji",elc:"J. Lantarki da Makamashi",mcha:"K. Mechatronics da Automation"};
+const SCI_S=["cosmo","hydro","geo","bio","astro","phys"];
+const ENG_S=["mat","civ","mec","elc","mcha"];
+let CF="all";
+
+function build(){
+  const cont=document.getElementById("cont");
+  const q=document.getElementById("srch").value.toLowerCase();
+  let html="",shown=0,sciHdr=false,engHdr=false;
+  [...SCI_S,...ENG_S].forEach(sec=>{
+    const isEng=ENG_S.includes(sec);
+    const items=D.filter(v=>{
+      const cats=v.s.split(" ");
+      const cm=CF==="all"||(CF==="sci"&&v.t==="sci")||(CF==="eng"&&v.t==="eng")||cats.includes(CF);
+      if(!cm||!cats.includes(sec)) return false;
+      if(!q) return true;
+      return (v.ref+v.top+v.tf+v.tr).toLowerCase().includes(q);
+    });
+    if(!items.length) return;
+    if(!sciHdr&&!isEng){sciHdr=true;html+=`<div class="sec-hdr">Sashe na Farko: Kimiyya (Science)</div>`;}
+    if(!engHdr&&isEng){engHdr=true;html+=`<div class="sec-hdr eng">Sashe na Biyu: Injiniya (Engineering)</div>`;}
+    html+=`<div class="sub-hdr${isEng?" eng":""}">${SUBS[sec]}</div>`;
+    items.forEach(v=>{
+      const e=v.t==="eng";
+      html+=`<div class="vc">
+<div class="ct" onclick="tog(this)">
+<div class="vn${e?" e":""}">${v.id}</div>
+<div class="cm"><div class="sr${e?" e":""}">${v.ref}</div><div class="tl">${v.top}</div></div>
+<span class="bdg ${e?"be":"bs"}">${e?"Injiniya":"Kimiyya"}</span>
+<span class="ei">&#9660;</span>
+</div>
+<div class="cb">
+<div class="arab">${v.ar}</div>
+<div class="blk"><div class="blbl lt">Fassarar Hausa</div><div class="blt it">${v.tr}</div></div>
+<div class="blk"><div class="blbl lf">Tafsiri (Hausa)</div><div class="blt">${v.tf}</div><div><span class="sp">${v.sc}</span></div></div>
+</div></div>`;
+      shown++;
+    });
+  });
+  cont.innerHTML=html;
+  document.getElementById("nr").style.display=shown?"none":"block";
+  document.getElementById("fbar").textContent=`Ana nuna ayoyi ${shown} daga cikin 52`;
+}
+function tog(el){el.classList.toggle("open");el.nextElementSibling.classList.toggle("open");}
+function sf(f,btn){CF=f;document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("act"));btn.classList.add("act");build();}
+function fil(){build();}
+build();
+</script>
+</body>
+</html>
